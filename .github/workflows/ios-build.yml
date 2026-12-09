@@ -1,5 +1,6 @@
 # Ndërtim automatik në GitHub Actions (makinë macOS me Xcode).
-# Krijon RrjedhaCam.ipa pa nënshkrim (për ta instaluar me Sideloadly ose AltStore)
+# Krijon RrjedhaCam.ipa pa nënshkrim (për SideStore, AltStore ose Sideloadly), e publikon
+# te GitHub Releases (lidhja .../releases/latest/download/RrjedhaCam.ipa tregon gjithmonë të fundit)
 # dhe ekzekuton testet njësi. Supozon që dosja rrjedha-cam është rrënja e repository-t.
 name: iOS build
 
@@ -12,6 +13,8 @@ jobs:
   build:
     runs-on: macos-15
     timeout-minutes: 40
+    permissions:
+      contents: write   # për krijimin e Release me .ipa
     steps:
       - uses: actions/checkout@v4
 
@@ -40,6 +43,26 @@ jobs:
           path: RrjedhaCam.ipa
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publikimi i RrjedhaCam.ipa te GitHub Releases
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: build-${{ github.run_number }}
+          RUN_NO: ${{ github.run_number }}
+          SHA: ${{ github.sha }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" RrjedhaCam.ipa --clobber
+          else
+            gh release create "$TAG" RrjedhaCam.ipa \
+              --target "$SHA" \
+              --title "Rrjedha Cam - ndërtimi $RUN_NO" \
+              --notes "RrjedhaCam.ipa pa nënshkrim, për SideStore, AltStore ose Sideloadly. Commit $SHA." \
+              --latest
+          fi
+          echo "Lidhja: https://github.com/$GH_REPO/releases/latest/download/RrjedhaCam.ipa"
 
       - name: Testet njësi
         run: |

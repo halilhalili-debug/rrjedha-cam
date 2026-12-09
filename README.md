@@ -113,10 +113,12 @@ xcodegen generate
 aplikacionin në një makinë macOS dhe krijon **`RrjedhaCam.ipa`** (pa nënshkrim).
 Nënshkrimin me Apple ID-në tuaj e bën Sideloadly në Windows.
 
-1. **Shkarkimi i `.ipa`**: në GitHub hapni repo-n → **Actions** → ndërtimi i fundit **iOS build**
-   (me ✓ të gjelbër) → poshtë te **Artifacts** → **RrjedhaCam-ipa**. Shkarkohet një ZIP; nxirrni prej
-   tij `RrjedhaCam.ipa`. Ruhet 30 ditë. Për ndërtim të ri pa ndryshuar kodin:
-   **Actions → iOS build → Run workflow**.
+1. **Shkarkimi i `.ipa`**: lidhja e drejtpërdrejtë, pa ZIP dhe pa hyrje në GitHub, tregon gjithmonë
+   ndërtimin e fundit:
+   <https://github.com/halilhalili-debug/rrjedha-cam/releases/latest/download/RrjedhaCam.ipa>
+   (të gjitha versionet: **Releases** te faqja e repo-s). Rezervë: **Actions** → ndërtimi i fundit
+   **iOS build** → **Artifacts** → **RrjedhaCam-ipa** (ZIP, ruhet 30 ditë). Për ndërtim të ri pa
+   ndryshuar kodin: **Actions → iOS build → Run workflow**.
 2. **Sideloadly** në Windows: shkarkojeni nga faqja zyrtare `sideloadly.io` dhe ndiqni udhëzimet e tij
    për iTunes/iCloud (duhen për lidhjen me iPhone-in).
 3. Lidhni iPhone-in me kabllo dhe zgjidhni **Trust / Beso** në telefon.
@@ -130,6 +132,23 @@ Nënshkrimin me Apple ID-në tuaj e bën Sideloadly në Windows.
 
 Me Apple ID falas aplikacioni punon **7 ditë**; pastaj e instaloni sërish me Sideloadly (të dhënat dhe
 profilet mbeten nëse nuk e fshini aplikacionin). Alternativë e Sideloadly: **AltStore** (`altstore.io`).
+
+### Direkt në telefon (SideStore / AltStore)
+
+Apple nuk lejon që një `.ipa` e shkarkuar me Safari të instalohet vetvetiu. Me **SideStore**
+(`sidestore.io`) ose **AltStore** (`altstore.io`) instalimi bëhet nga vetë telefoni:
+
+1. **Një herë, me kompjuter:** instaloni SideStore ose AltStore në iPhone sipas udhëzimeve në faqen e tyre
+   zyrtare. Pastaj aktivizoni **Developer Mode** dhe **Trust**, si në hapin 5 më sipër.
+2. Në iPhone hapni me Safari lidhjen
+   <https://github.com/halilhalili-debug/rrjedha-cam/releases/latest/download/RrjedhaCam.ipa>
+   → **Download**. Skedari ruhet te **Files → Downloads**.
+3. Hapni SideStore/AltStore → **My Apps** → **+** → zgjidhni `RrjedhaCam.ipa`. Aplikacioni instalohet.
+4. Për version të ri përsërisni hapat 2–3. Nënshkrimi falas zgjat 7 ditë: SideStore e rinovon në vetë
+   telefonin (**Refresh**), AltStore kërkon që AltServer në kompjuter të jetë ndezur në të njëjtin Wi-Fi.
+
+Për instalim pa asnjë kompjuter dhe pa afat 7-ditor duhet **Apple Developer Program** (me pagesë) dhe
+**TestFlight**.
 
 ---
 
