@@ -1,0 +1,51 @@
+# Ndërtim automatik në GitHub Actions (makinë macOS me Xcode).
+# Krijon RrjedhaCam.ipa pa nënshkrim (për ta instaluar me Sideloadly ose AltStore)
+# dhe ekzekuton testet njësi. Supozon që dosja rrjedha-cam është rrënja e repository-t.
+name: iOS build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Versioni i Xcode
+        run: xcodebuild -version
+
+      - name: Kompilimi për iPhone dhe krijimi i RrjedhaCam.ipa (pa nënshkrim)
+        run: |
+          set -o pipefail
+          xcodebuild -project RrjedhaCam.xcodeproj -scheme RrjedhaCam \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -n 1)
+          test -n "$APP"
+          rm -rf ipa && mkdir -p ipa/Payload
+          cp -R "$APP" ipa/Payload/
+          (cd ipa && zip -qry ../RrjedhaCam.ipa Payload)
+          ls -lh RrjedhaCam.ipa
+
+      - name: Ruajtja e RrjedhaCam.ipa për shkarkim
+        uses: actions/upload-artifact@v4
+        with:
+          name: RrjedhaCam-ipa
+          path: RrjedhaCam.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Testet njësi
+        run: |
+          set -o pipefail
+          DEVICE=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [^(]+' | sed 's/ *$//')
+          echo "Simulatori: $DEVICE"
+          xcodebuild -project RrjedhaCam.xcodeproj -scheme RrjedhaCam \
+            -destination "platform=iOS Simulator,name=$DEVICE" \
+            CODE_SIGNING_ALLOWED=NO test

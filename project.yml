@@ -1,0 +1,54 @@
+# Rezervë: përshkrimi i projektit për XcodeGen (https://github.com/yonaskolb/XcodeGen).
+# Përdoreni VETËM nëse RrjedhaCam.xcodeproj nuk hapet në versionin tuaj të Xcode:
+#   brew install xcodegen && xcodegen generate
+# (kjo e rishkruan RrjedhaCam.xcodeproj).
+name: RrjedhaCam
+options:
+  bundleIdPrefix: al.rrjedha
+  developmentLanguage: sq
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+targets:
+  RrjedhaCam:
+    type: application
+    platform: iOS
+    sources:
+      - path: RrjedhaCam
+      - path: Config/Info.plist
+        buildPhase: none
+    settings:
+      base:
+        INFOPLIST_FILE: Config/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        PRODUCT_BUNDLE_IDENTIFIER: al.rrjedha.cam
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        SUPPORTS_MACCATALYST: NO
+  RrjedhaCamTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: RrjedhaCamTests
+    dependencies:
+      - target: RrjedhaCam
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: al.rrjedha.cam.tests
+schemes:
+  RrjedhaCam:
+    build:
+      targets:
+        RrjedhaCam: all
+        RrjedhaCamTests: [test]
+    test:
+      targets:
+        - RrjedhaCamTests

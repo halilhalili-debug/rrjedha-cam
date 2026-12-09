@@ -1,0 +1,16 @@
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.xcresult
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
